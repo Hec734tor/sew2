@@ -1,0 +1,109 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+<head>
+    <!-- Datos que describen el documento -->
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ayuda</title>
+    <link rel="icon" type="image/x-icon" href="multimedia/favicon.ico" />
+    <meta name="author" content="Héctor Gavilán Menéndez" />
+    <meta name="description" content="Documento ayuda.html del proyecto LaVuelta2026" />
+    <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+
+    <!--Enlace a las hojas de estilo-->
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+</head>
+
+<body>
+   <!-- contenido de ayuda.html  -->
+    <header>
+        <h1><a href="index.html" title="Página principal de LaVuelta2026">La Vuelta 2026</a></h1>
+         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+         <nav>
+        <a href="index.html" title="Página principal de LaVuelta2026">Inicio</a>
+        <a href="ciclista.html" title="Información y datos del ciclista">Ciclista</a>
+        <a href="equipo.html" title="Información sobre el equipo del ciclista">Equipo</a>
+        <a href="etapa.html" title="Información sobre la etapa">Etapa</a>
+        <a href="meteorologia.html" title="Previsión meteorológica de la etapa">Meteorología</a>
+        <a href="clasificaciones.php" title="Clasificaciones generales y por equipos">Clasificaciones</a>
+        <a href="juegos.html" title="Juego sobre la LaVuelta2026">Juegos</a>
+        <a href="ayuda.html" aria-current="page" title="Ayuda y manual de uso del sitio web LaVuelta2026">Ayuda</a>
+    </nav>
+        </header>
+        <!--Herramientas-->
+        <div>   
+        <search aria-label="Buscador">
+        <label for="busqueda">
+            <img src="multimedia/buscador.png" alt="Icono de lupa para la búsqueda" />
+        </label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar..." />
+    </search>
+    <a href = "php/admin.php"  title = "Acceso a la página de administración de LaVuelta2026">
+        <img src = "multimedia/admin.png" alt = "icono admin" width = "16" height = "16" />
+        Admin
+    </a>
+    </div>
+    <nav aria-label="migas">
+        <ol>
+            <li><a href="index.html" title="Página principal de LaVuelta2026">Inicio</a></li>
+            <li>>> </li>
+            <li>Ayuda</li>
+        </ol>
+    </nav>
+        <main>
+        <h2>Ayuda</h2>
+        <section>
+    <h3>Inicio</h3>
+    <p>Página de inicio de LaVuelta2026. Incluye un carrusel con el título "Instantáneas de LaVuelta" que muestra cinco fotografías de La Vuelta Ciclista a España 2026 obtenidas en tiempo real. Las fotografías cambian automáticamente cada 3 segundos y, al llegar a la quinta, el carrusel vuelve a empezar por la primera.</p>
+    <p>Debajo del carrusel aparece la sección "Noticias", con las noticias más recientes sobre La Vuelta y el equipo Alpecin-Premier Tech obtenidas en tiempo real. De cada noticia se muestra el titular, la entradilla y un enlace a la fuente para leerla completa.</p>
+</section>
+
+<section>
+    <h3>Ciclista</h3>
+    <p>Muestra los datos personales de Sente Sentjens, su trayectoria por equipos y sus resultados de la temporada 2025. Incluye su fotografía, y una sección multimedia con un vídeo y un audio sobre su equipo, Alpecin-Premier Tech, además de un enlace a la página del equipo en la web oficial de La Vuelta.</p>
+</section>
+
+<section>
+    <h3>Equipo</h3>
+    <p>Presenta el equipo Alpecin-Premier Tech con la alineación de sus ocho corredores, cada uno en una tarjeta con su nombre, icono, dorsal, fecha de nacimiento y nacionalidad.También incluye una breve historia del equipo.</p>
+</section>
+
+<section>
+    <h3>Etapa</h3>
+    <p>Al entrar en la página se muestra un selector de archivo con el texto "Selecciona el archivo xml de la etapa". Al elegir el archivo etapaEsquema.xml desde el equipo del usuario, se lee y la página se completa con su información: el título pasa a indicar el número de etapa, las localidades de salida y llegada y la fecha (Etapa 5: Falset. Costa Daurada a Roquetes. Terres de l'Ebre, 26/08/2026), y el selector desaparece.</p>
+    <p>Debajo del título aparecen, por este orden, la sección "Datos" con la longitud, el desnivel, el tiempo del ganador, la velocidad media, el tipo de etapa y las coordenadas de la salida y de la meta, junto con una lista de referencias que se abren en una nueva pestaña; la sección "Clasificaciones" con los tres primeros de la etapa, de la general y de la general por equipos; la sección "Multimedia" con las fotografías, vídeos y audios de la etapa; la sección "Altimetría" con el perfil de la etapa; y, por último, un mapa dinámico con el recorrido y la salida marcada.</p>
+</section>
+
+<section>
+    <h3>Meteorología</h3>
+    <p>Información sobre Falset, punto de salida de la etapa 5 de LaVuelta2026: nombre, país, gentilicio, población y coordenadas. Debajo se muestra el tiempo meteorológico actual en la salida, un icono con el estado del cielo y una lista con la temperatura, la sensación térmica, la humedad, la presión atmosférica, la velocidad y dirección del viento y las horas de salida y puesta del sol.</p>
+</section>
+
+<section>
+    <h3>Clasificaciones</h3>
+    <p>Página reservada para las clasificaciones generales y por equipos de La Vuelta 2026.</p>
+</section>
+
+<section>
+    <h3>Juegos</h3>
+    <p>Contiene un cuestionario de 10 preguntas sobre la etapa asignada de La Vuelta 2026, con el que el usuario puede poner a prueba lo que sabe sobre su recorrido, perfil y datos principales.</p>
+</section>
+
+<section>
+    <h3>Ayuda</h3>
+    <p>Esta página sirve como manual de usuario para la página web de La Vuelta 2026. Aquí encontrarás explicaciones detalladas sobre el contenido y la funcionalidad de cada una de las opciones disponibles en el menú de navegación superior, diseñadas para ayudarte a entender la información del ciclista, la etapa y los juegos interactivos.</p>
+</section>
+</main>
+<footer>
+        <p>Héctor Gavilán Menéndez</p>
+        <address>
+            <a href="mailto:UO306079@uniovi.es" title="Enviar un correo electrónico al autor">UO306079@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+
+
+</html>

@@ -1,0 +1,217 @@
+/* ***************************************/
+/*           LaVuelta2026                */
+/*          Estilos layout               */
+/* ***************************************/
+/*  Nombre y Apellidos: Héctor Gavilán Menéndez                  */
+/*  Correo electrónico: uo306079@uniovi.es         */
+/*  Grupo de laboratorio: 3            */
+/* ***************************************/
+/*Especificidad: 002*/
+section:has(picture) {
+   display:flex;
+   flex-wrap:wrap;
+   align-items:center;
+}
+/*Especificidad: 003*/
+section:has(picture) > picture {
+   order: 1;
+}
+/*Especificidad: 003*/
+section:has(picture) > ul{
+   order: 2;
+   list-style: none; /*Elimino las viñetas de la lista*/
+}
+/*Especificidad: 003*/
+section:has(picture) > h3 {
+    flex-basis:100%;
+}
+/*Especificidad: 002 */
+section:has(video) {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start; /*Esta propiedad permite alinear los elemento al inicio del eje */
+
+}
+/*Especificidad: 003*/
+section:has(article + article)  {
+    display:grid;
+    grid-template-columns: repeat(4 , 1fr);
+    justify-items: center; /*Elementos centrados respecto al eje horizontal*/
+    align-items: center; /*Elementos centrados respecto al eje vertical*/
+    gap: 1em; /*Espacio entre elementos del grid*/
+}
+/*Especificidad: 004 */
+section:has(article + article) > h3 {
+    grid-column: 1 / -1; /*El título ocupa la primera fila del grid y todas las columnas*/
+    
+}
+/*Especificidad: 001 */
+body{
+    display:grid;
+    min-height: 100vh;
+    grid-template-areas: "cabecera" "herramientas" "migas" "contenido" "pie";
+    grid-template-rows: auto auto auto 1fr auto; /*La fila del contenido ocupa el espacio restante*/
+    margin : 0 ;
+}
+/*Especificidad: 002*/
+body >header {
+    grid-area:cabecera;
+    display:flex;
+    justify-content: space-between; /*Los elementos del header se separan a los extremos*/
+    align-items: center; /*Los elementos del header se alinean verticalmente al centro*/
+   padding: 0 1em; /*Separación respecto a los bordes de la ventana*/
+
+}
+/*Especificidad: 004*/
+body > header > nav > a {
+    padding: 0 0.5em; /*Separación entre las opciones del menú*/
+}
+
+/*Especificidad: 003*/
+body > div + nav {
+    grid-area:migas;
+}
+/*Especificidad: 004*/
+body > div + nav > ol {
+    margin: 0.5em 0; /*Separación con las herramientas y con el contenido*/
+    padding: 0 1em; /*Alineadas con el margen izquierdo de la cabecera*/
+}
+
+    /*Especificidad: 002*/
+body > main{
+    grid-area:contenido;
+}
+/*Especificidad: 002*/
+main > div {
+    width: 75%; /*El mapa dinámico ocupa tres cuartas partes del ancho del contenido*/
+    height: 30em; /*Leaflet necesita una altura explícita para mostrar el mapa*/
+    margin-bottom: 1em; /*Separación respecto al pie de página*/
+}
+    /*Especificidad: 002*/
+body >footer {
+    grid-area: pie;
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em; /*Separación respecto a los bordes de la ventana*/
+}
+
+
+
+/* Especificidad: 001 */
+form {
+    width: fit-content;
+    max-width: 100%;
+}
+
+/* Especificidad: 002 */
+form > fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > fieldset {
+    border: none;
+    padding: 0;
+    margin: 0.5em 0 0;
+}
+
+/* Especificidad: 003 */
+form > fieldset > label {
+    margin-top: 0.5em;
+}
+
+/* Especificidad: 003 */
+form > fieldset > button {
+    align-self: center;
+}
+/*Especificidad: 002*/
+     header > button {
+        display: none; /*El botón se oculta en escritorio*/
+
+}
+
+/*Especificidad: 002*/
+div:has(search){
+    grid-area: herramientas;
+    justify-self: end; /*El buscador se alinea a la derecha*/
+    display: flex;
+    align-items: center;
+    gap: 0.5em; /*Separación entre la lupa y el campo de texto*/
+    padding: 0.25em 0.5em; 
+    margin: 0.5em 1em 0;
+   
+}
+
+
+/* ============ Tablets ============ */
+@media (max-width: 1024px) {
+
+    /*Especificidad: 003*/
+    section:has(article + article) {
+        grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }
+
+      /*Especificidad: 002, 003*/
+    body > header {
+        flex-direction: column;
+        align-items: stretch; /*ADVERTENCIA: redefinición de la propiedad con valor original center */
+    }
+
+    /*Especificidad: 003*/
+    body > header > nav {
+        display: none; /*El menú de navegación se oculta en tablets*/
+       
+    }
+     /*Especificidad: 011*/
+    nav.abierto {
+        display: flex; 
+        flex-direction: column;
+         align-items: center; 
+        gap: 1em; 
+    }
+
+    /*Especificidad: 003*/
+    body > div + nav {
+        display: none; /*Las migas no se muestran*/
+    }
+/*Especificidad: 001, 001*/
+    video, audio {
+        max-width: 100%; 
+        height: auto;
+    }
+    /*Especificidad: 002*/
+     header > button {
+        display: block ; /*ADVERTENCIA: redefinición de la propiedad con valor original none. El botón se muestra en dispositivos móviles*/
+         margin-bottom: 0.5em; /*Separación respecto al menú de navegación*/
+
+}
+
+}
+
+/* ============ Móviles ============ */
+@media (max-width: 768px) {
+
+    /*Especificidad: 003*/
+    section:has(article + article) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
+    }s
+    /*Especificidad: 002*/
+    section > img {
+        max-width: 100%; 
+        height: auto;
+    }
+    /*Especificidad: 002*/
+    main > div {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 75%. El mapa ocupa todo el ancho de la pantalla*/
+        height: 20em; /*ADVERTENCIA: redefinición de la propiedad con valor original 30em*/
+    }
+    /*Especificidad: 003*/
+    article h2 + img { 
+        width: 100%; height: auto;
+     }
+
+}
